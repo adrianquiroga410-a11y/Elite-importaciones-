@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élite | Perfumes Árabes & Accesorios 🇦🇷</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* Fondo nítido HD con paisaje acuático */
+            background-color: #012b25;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), 
+                              url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            padding-bottom: 50px;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor de Pájaros Realistas Volando */
+        .birds-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        /* Vuelo horizontal del ave */
+        .bird-flight {
+            position: absolute;
+            width: 45px;
+            height: 30px;
+        }
+
+        .bird-flight-1 {
+            top: 15%;
+            left: -10%;
+            animation: flyPath1 15s linear infinite;
+        }
+
+        .bird-flight-2 {
+            top: 25%;
+            left: -15%;
+            animation: flyPath2 20s linear infinite 3s;
+        }
+
+        .bird-flight-3 {
+            top: 10%;
+            left: -20%;
+            animation: flyPath3 18s linear infinite 7s;
+        }
+
+        /* Aleteo realista del cuerpo y alas */
+        .bird-body {
+            width: 100%;
+            height: 100%;
+            background-repeat: no-repeat;
+            background-size: contain;
+            /* Silueta vectorial realista de golondrina/ave en vuelo */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60'%3E%3Cpath fill='%23111111' d='M0 30 Q 25 0, 50 25 Q 75 0, 100 30 Q 75 20, 50 35 Q 25 20, 0 30 Z'/%3E%3C/svg%3E");
+            opacity: 0.85;
+            animation: flap 0.5s ease-in-out infinite alternate;
+            filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.7));
+        }
+
+        /* Animación de aleteo realista */
+        @keyframes flap {
+            0% {
+                transform: scaleY(1) rotate(0deg);
+            }
+            100% {
+                transform: scaleY(-0.3) translateY(-8px) rotate(-3deg);
+            }
+        }
+
+        /* Trayectorias de vuelo horizontal por la pantalla */
+        @keyframes flyPath1 {
+            0% { transform: translateX(0) translateY(0) scale(0.7); }
+            50% { transform: translateX(55vw) translateY(-20px) scale(0.7); }
+            100% { transform: translateX(120vw) translateY(10px) scale(0.7); }
+        }
+
+        @keyframes flyPath2 {
+            0% { transform: translateX(0) translateY(0) scale(0.5); }
+            50% { transform: translateX(60vw) translateY(30px) scale(0.5); }
+            100% { transform: translateX(120vw) translateY(-15px) scale(0.5); }
+        }
+
+        @keyframes flyPath3 {
+            0% { transform: translateX(0) translateY(10px) scale(0.6); }
+            50% { transform: translateX(65vw) translateY(-30px) scale(0.6); }
+            100% { transform: translateX(120vw) translateY(20px) scale(0.6); }
+        }
+
+        /* Barra de navegación superior */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(1, 30, 25, 0.85);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(128, 203, 196, 0.3);
+            backdrop-filter: blur(12px);
+        }
+
+        .menu-btn, .cart-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 24px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .logo-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #80cbc4;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background-color: #26a69a;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 50%;
+            padding: 2px 6px;
+        }
+
+        /* Menú Lateral */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background-color: #01211b;
+            z-index: 200;
+            transition: 0.3s ease;
+            padding: 20px;
+            box-shadow: 5px 0 20px rgba(0, 0, 0, 0.7);
+            border-right: 1px solid rgba(128, 203, 196, 0.3);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(128, 203, 196, 0.3);
+            padding-bottom: 12px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 14px;
+        }
+
+        .sidebar-menu a {
+            color: #e0f2f1;
+            text-decoration: none;
+            font-size: 18px;
+            display: block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: #004d40;
+            color: #80cbc4;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 150;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Encabezado */
+        .hero {
+            text-align: center;
+            padding: 35px 20px 15px 20px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+            margin-bottom: 5px;
+        }
+
+        .hero .tagline {
+            font-size: 15px;
+            color: #e0f2f1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+            margin-bottom: 5px;
+        }
+
+        .hero .location {
+            font-size: 13px;
+            color: #a7ffeb;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+        }
+
+        /* Contenedor y Secciones */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin: 25px 0 15px 0;
+            border-left: 4px solid #80cbc4;
+            padding-left: 10px;
+            color: #ffffff;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            background: rgba(1, 30, 25, 0.8);
+            border: 1px solid rgba(128, 203, 196, 0.4);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(128, 203, 196, 0.2);
+        }
+
+        .product-title {
+            font-size: 15px;
+            margin: 4px 0 4px 0;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .product-desc {
+            font-size: 11px;
+            color: #b2dfdb;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 15px;
+            color: #80cbc4;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn-add {
+            background-color: #00897b;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 13px;
+        }
+
+        .btn-add:active {
+            background-color: #004d40;
+        }
+
+        /* Sección de pagos Argentina */
+        .payments-section {
+            background: rgba(1, 30, 25, 0.85);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+            border: 1px solid rgba(128, 203, 196, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .payment-badge {
+            background: #004d40;
+            border: 1px solid #80cbc4;
+            color: #e0f2f1;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Modal del Carrito */
+        .cart-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 400px;
+            background-color: #01211b;
+            border: 1px solid rgba(128, 203, 196, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            z-index: 250;
+            display: none;
+            opacity: 0;
+            transition: 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+
+        .cart-modal.active {
+            display: block;
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .cart-items-list {
+            max-height: 160px;
+            overflow-y: auto;
+            margin: 15px 0;
+            padding-right: 5px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+        }
+
+        .cart-total {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: right;
+            margin: 15px 0;
+            color: #80cbc4;
+        }
+
+        .payment-selector {
+            margin: 15px 0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .payment-selector label {
+            display: block;
+            margin-bottom: 6px;
+            cursor: pointer;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: #00897b;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .btn-close-cart {
+            width: 100%;
+            background-color: transparent;
+            color: #b2dfdb;
+            border: 1px solid #00796b;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pájaros Volando con Aleteo Realista -->
+    <div class="birds-container">
+        <div class="bird-flight bird-flight-1"><div class="bird-body"></div></div>
+        <div class="bird-flight bird-flight-2"><div class="bird-body"></div></div>
+        <div class="bird-flight bird-flight-3"><div class="bird-body"></div></div>
+    </div>
+
+    <!-- Fondo Oscurecido -->
+    <div id="overlay" class="overlay" onclick="closeAll()"></div>
+
+    <!-- Menú Lateral -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3 style="color: #80cbc4;">Categorías</h3>
+            <button class="close-btn" onclick="toggleMenu()">✕</button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#carteras" onclick="toggleMenu()">Carteras</a></li>
+            <li><a href="#cremas" onclick="toggleMenu()">Cremas</a></li>
+            <li><a href="#perfumes" onclick="toggleMenu()">Perfumes</a></li>
+            <li><a href="#cosmeticos" onclick="toggleMenu()">Cosméticos</a></li>
+            <li><a href="#bijuteri" onclick="toggleMenu()">Bijuteri</a></li>
+        </ul>
+    </div>
+
+    <!-- Barra Superior -->
+    <nav class="navbar">
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="logo-title">ÉLITE IMPORTADOS</div>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 <span id="cart-count" class="cart-badge">0</span>
+        </button>
+    </nav>
+
+    <!-- Encabezado -->
+    <div class="hero">
+        <h1>Élite & Lujo</h1>
+        <p class="tagline">Fragancias árabes premium, carteras y cosméticos</p>
+        <p class="location">📦 Envíos a todo el país • Stock en Argentina</p>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+
+        <!-- Sección: Carteras -->
+        <h2 id="carteras" class="section-title">Carteras & Accesorios</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3" alt="Cartera Ejecutiva" class="product-img">
+                <div>
+                    <div class="product-title">Cartera Eco-Cuero Ejecutiva</div>
+                    <div class="product-desc">Diseño importado elegante.</div>
+                </div>
+                <div>
+                    <div class="product-price">$29.900</div>
+                    <button class="btn-add" onclick="addToCart('Cartera Eco-Cuero Ejecutiva', 29900)">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e" alt="Bandolera" class="product-img">
+                <div>
+                    <div class="product-title">Bandolera Matelasse Lujo</div>
+                    <div class="product-desc">Práctica, con detalles metálicos.</div>
+                </div>
+                <div>
+                    <div class="product-price">$24.000</div>
+                    <button class="btn-add" onclick="addToCart('Bandolera Matelasse', 24000)">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Cremas -->
+        <h2 id="cremas" class="section-title">Cremas & Cuidado Personal</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1608248597359-f17b1504d6b5" alt="Crema Corporal" class="product-img">
+                <div>
+                    <div class="product-title">Crema Corporal Árabe Almizcle</div>
+                    <div class="product-desc">Hidratación profunda con aroma duradero.</div>
+                </div>
+                <div>
+                    <div class="product-price">$14.200</div>
+                    <button class="btn-add" onclick="addToCart('Crema Corporal Almizcle', 14200)">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03" alt="Kit Crema Gold" class="product-img">
+                <div>
+                    <div class="product-title">Kit Crema + Loción Gold</div>
+                    <div class="product-desc">Edición especial importada.</div>
+                </div>
+                <div>
+                    <div class="product-price">$22.500</div>
+                    <button class="btn-add" onclick="addToCart('Kit Crema Gold', 22500)">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Perfumes -->
+        <h2 id="perfumes" class="section-title">Perfumes Árabes (Calidad Premium)</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f" alt="Perfume Asad" class="product-img">
+                <div>
+                    <div class="product-title">Asad - Lattafa 100ml</div>
+                    <div class="product-desc">Imitación alta gama, excelente fijación.</div>
+                </div>
+                <div>
+                    <div class="product-price">$34.500</div>
+                    <button class="btn-add" onclick="addToCart('Perfume Asad Lattafa', 34500)">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f" alt="Perfume Club de Nuit" class="product-img">
+                <div>
+                    <div class="product-title">Club de Nuit - Armaf</div>
+                    <div class="product-desc">Intenso, dulce y duradero.</div>
+                </div>
+                <div>
+                    <div class="product-price">$41.000</div>
+                    <button class="btn-add" onclick="addToCart('Perfume Club de Nuit', 41000)">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Cosméticos -->
+        <h2 id="cosmeticos" class="section-title">Cosméticos</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa" alt="Labial Matte" class="product-img">
+                <div>
+                    <div class="product-title">Labial Matte Duración Extrema</div>
+                    <div class="product-desc">Tonos vibrantes y humectantes.</div>
+                </div>
+                <div>
+                    <div class="product-price">$8.900</div>
+                    <button class="btn-add" onclick="addToCart('Labial Matte', 8900)">Agregar</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796" alt="Paleta de Sombras" class="product-img">
+                <div>
+                    <div class="product-title">Paleta de Sombras Nude Glam</div>
+                    <div class="product-desc">Alta pigmentación profesional.</div>
+                </div>
+                <div>
+                    <div class="product-price">$16.500</div>
+                    <button class="btn-add" onclick="addToCart('Paleta Sombras Nude', 16500)">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección: Bijuteri -->
+        <h2 id="bijuteri" class="section-title">Bijuteri & Joyas</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f" alt="Cadena Dorada" class="product-img">
+                <div>
+                    <div class="product-title">Cadena Acero Inoxidable Gold</
