@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -10,17 +10,27 @@
     :root {
       --primary: #ffffff;
       --accent: #d4af37; /* Dorado elegante */
-      --bg: #232d25;     /* Verde oscuro botánico exacto de tu imagen */
-      --card-bg: #2e3a31; /* Verde un poco más claro para las tarjetas */
+      --bg: #232d25;
+      --card-bg: rgba(46, 58, 49, 0.92); /* Tarjetas semi-transparentes para que se luzca el fondo */
       --text: #ffffff;
-      --text-muted: #b5c2b7; /* Gris verdoso suave para textos secundarios */
-      --border: #3e4e40; /* Borde sutil en tono verde */
-      --shadow: 0 10px 30px rgba(0,0,0,0.4);
+      --text-muted: #b5c2b7;
+      --border: rgba(62, 78, 64, 0.8);
+      --shadow: 0 10px 30px rgba(0,0,0,0.5);
       --radius: 12px;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background: var(--bg); color: var(--text); overflow-x: hidden; }
+    
+    body { 
+      /* Fondo con la imagen botánica oscura y un filtro para que los productos resalten */
+      background: linear-gradient(rgba(35, 45, 37, 0.85), rgba(35, 45, 37, 0.85)), 
+                  url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text); 
+      overflow-x: hidden; 
+    }
 
     header {
       position: sticky; top: 0; z-index: 100;
@@ -47,7 +57,7 @@
 
     .sidebar {
       position: fixed; top: 0; left: -300px; width: 280px; height: 100%;
-      background: var(--card-bg); z-index: 200; transition: left 0.3s ease;
+      background: #27332a; z-index: 200; transition: left 0.3s ease;
       box-shadow: var(--shadow); padding: 2rem 1.5rem; display: flex; flex-direction: column;
       border-right: 1px solid var(--border);
     }
@@ -74,7 +84,8 @@
     .overlay.active { display: block; }
 
     .hero {
-      background: linear-gradient(135deg, #1b241e 0%, #2e3a31 100%);
+      background: rgba(27, 36, 30, 0.7);
+      backdrop-filter: blur(5px);
       color: white; padding: 2.5rem 1.5rem; text-align: center;
       border-bottom: 1px solid var(--border);
     }
@@ -95,6 +106,7 @@
       background: var(--card-bg); border-radius: var(--radius); overflow: hidden;
       box-shadow: var(--shadow); border: 1px solid var(--border);
       display: flex; flex-direction: column; transition: transform 0.2s;
+      backdrop-filter: blur(8px);
     }
 
     .product-img { width: 100%; height: 150px; object-fit: cover; background: #1b241e; }
@@ -114,7 +126,7 @@
 
     .cart-drawer {
       position: fixed; top: 0; right: -360px; width: 320px; height: 100%;
-      background: var(--card-bg); z-index: 200; transition: right 0.3s ease;
+      background: #27332a; z-index: 200; transition: right 0.3s ease;
       box-shadow: var(--shadow); display: flex; flex-direction: column; border-left: 1px solid var(--border);
     }
     .cart-drawer.active { right: 0; }
@@ -342,10 +354,9 @@
     function payWithCard() {
       if (cart.length === 0) return alert('El carrito está vacío');
       
-      const mercadoPagoUrl = "https://link.mercadopago.com.ar/abrilquiroga"; // <--- ACÁ TU LINK DE MERCADO PAGO
+      const mercadoPagoUrl = "https://link.mercadopago.com.ar/tuusuario"; // <--- ACÁ TU LINK DE MERCADO PAGO
       window.open(mercadoPagoUrl, '_blank');
     }
   </script>
 </body>
 </html>
-
