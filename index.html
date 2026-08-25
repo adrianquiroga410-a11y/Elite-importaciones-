@@ -335,7 +335,7 @@
       const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
       message += `\n*Total a pagar:* $${total.toLocaleString('es-AR')}\n\nQuiero abonar y coordinar el envío.`;
 
-      const phone = "5491100000000"; // <--- RECORDÁ CAMBIAR ESTE NÚMERO POR TU WHATSAPP
+      const phone = "5491176806232"; // <--- RECORDÁ CAMBIAR ESTE NÚMERO POR TU WHATSAPP
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
     }
 
@@ -344,7 +344,7 @@
       
       // ACÁ PEGÁS TU LINK DE PAGO DE MERCADO PAGO 
       // (Podés crearlo gratis desde tu app de Mercado Pago en la sección "Link de pago")
-      const mercadoPagoUrl = "https://link.mercadopago.com.ar/tuusuario"; 
+      const mercadoPagoUrl = "link.mercadopago.com.ar/abrilquiroga"; 
       
       window.open(mercadoPagoUrl, '_blank');
     }
